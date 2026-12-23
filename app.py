@@ -1,9 +1,7 @@
-print("Starting CI/CD Test App...")
-
 def divide(a, b):
+    if b == 0:
+        return "Cannot divide by zero"
     return a / b
 
-# This will FAIL - dividing by zero
-result = divide(10, 0)
+result = divide(10, 2)
 print(f"Result: {result}")
-print("Build Successful!")
