@@ -1,0 +1,31 @@
+name: AI CI/CD Failure Analysis
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Get Code
+      uses: actions/checkout@v4
+
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+
+    - name: Run App
+      run: |
+        python3 app.py > build.log 2>&1 || echo "Build Failed - Saving Log"
+
+    - name: AI Analyze Failure
+      run: |
+        python3 analyzer.py
+
+    - name: Show Log
+      run: cat build.log
